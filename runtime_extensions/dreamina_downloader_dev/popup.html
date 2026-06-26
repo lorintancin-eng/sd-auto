@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --bg: #0f0f0f;
+            --card: #1e1e1e;
+            --text: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+        body {
+            width: 320px;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .logo {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo img {
+            width: 30px;
+            height: 30px;
+            display: block;
+        }
+        h2 {
+            margin: 0;
+            font-size: 18px;
+            background: linear-gradient(to right, #fff, #ccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .status-card {
+            background-color: var(--card);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .status-label { color: var(--text-dim); }
+        .status-value { font-weight: 500; }
+        .status-value.ready { color: #34a853; }
+
+        .hint {
+            font-size: 12px;
+            color: var(--text-dim);
+            line-height: 1.5;
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo" aria-hidden="true">
+            <img src="icons/icon32.png" alt="">
+        </div>
+        <h2>Dreamina Developer</h2>
+    </div>
+
+    <div class="status-card">
+        <div class="status-item">
+            <span class="status-label">Build</span>
+            <span class="status-value ready">Developer (V1.1)</span>
+        </div>
+        <div class="status-item">
+            <span class="status-label">Mode</span>
+            <span class="status-value">Local</span>
+        </div>
+    </div>
+
+    <div class="hint">
+        <b>Usage</b><br>
+        Hover a Dreamina or Jimeng video card and click the floating download button at the bottom.
+    </div>
+
+    <footer>
+        Developed by Antigravity AI
+    </footer>
+</body>
+</html>

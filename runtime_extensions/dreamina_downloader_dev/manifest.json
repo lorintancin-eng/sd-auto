@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Dreamina Downloader Developer",
+  "version": "1.1",
+  "description": "Developer build for intercepting Dreamina/Jimeng video data and adding download buttons.",
+  "permissions": [
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://dreamina.capcut.com/*",
+    "https://jimeng.jianying.com/*",
+    "https://dreamina-api.us.capcut.com/*",
+    "https://mweb-api-sg.capcut.com/*",
+    "https://*.tiktokcdn-us.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dreamina Downloader Developer",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://dreamina.capcut.com/*",
+        "https://jimeng.jianying.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://dreamina.capcut.com/*",
+        "https://jimeng.jianying.com/*"
+      ],
+      "js": [
+        "interceptor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "interceptor.js"
+      ],
+      "matches": [
+        "https://dreamina.capcut.com/*",
+        "https://jimeng.jianying.com/*"
+      ]
+    }
+  ]
+}
